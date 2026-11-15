@@ -911,12 +911,15 @@
     html.returning-paper::view-transition-old(root) { animation: none; opacity: 1; }
     html.returning-paper::view-transition-new(root) { animation: none; opacity: 0; mix-blend-mode: normal; }
   </style>
-  <!-- 背景とメニューを描き終えるまで、描き始めない（紙から移るときに、何もない一コマを挟まない） -->
-  <link rel="expect" href="#drawn" blocking="render" />
+  <!-- 背景とメニューを描き終えるまで、描き始めない（紙から移るときに、何もない一コマを挟まない）。
+       defer のスクリプトは本文を読み終えてから実行されるので、blocking="render" を付けると本文の最後まで描画を止められる -->
+  <script defer blocking="render" src="data:text/javascript,"></script>
   <script>
     const sceneEmbed = new URLSearchParams(location.search).has("paper-scene");
     let paperReturnTransition = null;
     addEventListener("pagereveal", (e) => {
+      // 替わり目が飛ばされたとき（タブが裏にあるときなど）の拒否を、エラーとして残さない
+      e.viewTransition?.ready.catch(() => {});
       if (document.documentElement.classList.contains("returning-paper")) paperReturnTransition = e.viewTransition || null;
     });
     window.IVKY_SCENE_STATIC = sceneEmbed;
@@ -2196,6 +2199,8 @@
             const ready = transition ? transition.ready.catch(() => {}) : Promise.resolve();
             ready.then(() => {
               transition?.skipTransition();
+              // 戻りの替わり目はここで終わり。残すと、戻るボタンでこのページがそのまま復元されたときにも、前の画面を 3 秒保つ指定が効いてしまう
+              document.documentElement.classList.remove("returning-paper");
               requestAnimationFrame(lfoTick);
             });
           });
@@ -2212,7 +2217,6 @@
       });
     }
   </script>
-  <i id="drawn" hidden></i>
 </body>
 
 </html>

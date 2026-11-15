@@ -254,7 +254,6 @@
     frame();
     const start = () => {
       root.classList.remove("turn-in");
-      markReady();
       run(() => dir < 0 ? Z : Z + maxP, () => {
         const dest = to();
         arrivalTo = null;
@@ -264,13 +263,6 @@
     };
     if (sceneLoaded) start();
     else Promise.race([sceneReady, new Promise((resolve) => setTimeout(resolve, 1800))]).then(start);
-  }
-  function markReady() {
-    if (document.getElementById("turned")) return;
-    const marker = document.createElement("i");
-    marker.id = "turned";
-    marker.hidden = true;
-    document.body.append(marker);
   }
 
   document.querySelectorAll(".paper-return").forEach((a) => {
@@ -335,7 +327,6 @@
     jump(want());
     root.classList.remove("turn-in");
     frame();
-    Promise.race([sceneReady, new Promise((resolve) => setTimeout(resolve, 1800))]).then(markReady);
   }
   function refit() {
     const beforeH = H, beforeZ = Z, beforeW = surface.W,

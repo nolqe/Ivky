@@ -21,8 +21,9 @@
   <meta name="twitter:description" content="映像制作を軸に、幅広く活動中のクリエイター「のおる」の実績一覧・自主制作と、依頼・相談の案内です。" />
   <meta name="twitter:image" content="https://nolqe.github.io/Ivky/images/ivky.png" />
   <link rel="stylesheet" href="./list.css?v=paper-clean-live" />
-  <!-- turn.js が開く位置と最初の絵を決めるまで、描き始めない（息吹から移るときに、何もない一コマを挟まない） -->
-  <link rel="expect" href="#turned" blocking="render" />
+  <!-- turn.js が開く位置と最初の絵を決めるまで、描き始めない（息吹から移るときに、何もない一コマを挟まない）。
+       defer のスクリプトは本文を読み終えてから実行されるので、blocking="render" を付けると本文の最後（turn.js）まで描画を止められる -->
+  <script defer blocking="render" src="data:text/javascript,"></script>
   <!-- 息吹から回ってきたときは、紙の下にある絵を同じ値・同じ大きさから描き始める -->
   <script>
     history.scrollRestoration = "manual";
@@ -30,6 +31,8 @@
       const t = JSON.parse(sessionStorage.getItem("ivky-turn") || "null");
       if (t && t.from === "ibuki" && Date.now() - t.at < 8000) document.documentElement.classList.add("turn-in");
     } catch (e) {}
+    // ページの替わり目が飛ばされたとき（タブが裏にあるときなど）の拒否を、エラーとして残さない
+    addEventListener("pagereveal", (e) => e.viewTransition?.ready.catch(() => {}));
   </script>
 </head>
 
@@ -134,7 +137,7 @@
   <script src="./ibuki-bg.js?v=live-palette"></script>
   <script src="./paper-patina.js?v=paper-clean-live"></script>
   <script src="./paper-surface.js?v=turn-tilt"></script>
-  <script src="./turn.js?v=paper-clean-live"></script>
+  <script src="./turn.js?v=render-ready"></script>
 </body>
 
 </html>
