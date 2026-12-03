@@ -8,9 +8,9 @@ const PRICE = [
     isGroup: true,
     name: "映像制作",
     subs: [
-      { amount: "30,000円〜", desc: "静的なMV" },
-      { amount: "50,000円〜", desc: "モーション・2D演出を含むMV" },
-      { amount: "80,000円〜", desc: "3DCGを含むMV" },
+      { amount: "22,500円〜", desc: "静的なMV" },
+      { amount: "37,500円〜", desc: "モーション・2D演出を含むMV" },
+      { amount: "60,000円〜", desc: "3DCGを含むMV" },
     ],
   },
   {
